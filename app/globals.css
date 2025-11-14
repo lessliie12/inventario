@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+@theme inline {
+  --color-background: 10 10 10;
+  --color-foreground: 250 250 250;
+
+  --color-card: 23 23 23;
+  --color-card-foreground: 250 250 250;
+
+  --color-popover: 23 23 23;
+  --color-popover-foreground: 250 250 250;
+
+  --color-primary: 115 115 115;
+  --color-primary-foreground: 250 250 250;
+
+  --color-secondary: 38 38 38;
+  --color-secondary-foreground: 250 250 250;
+
+  --color-muted: 38 38 38;
+  --color-muted-foreground: 163 163 163;
+
+  --color-accent: 64 64 64;
+  --color-accent-foreground: 250 250 250;
+
+  --color-destructive: 239 68 68;
+  --color-destructive-foreground: 250 250 250;
+
+  --color-border: 38 38 38;
+  --color-input: 38 38 38;
+  --color-ring: 115 115 115;
+
+  --radius: 0.5rem;
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+* {
+  border-color: rgb(var(--color-border));
+}
+
+body {
+  color: rgb(var(--color-foreground));
+  background: rgb(var(--color-background));
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(23 23 23);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(64 64 64);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(82 82 82);
+}
+
+/* Animaciones suaves */
+* {
+  @apply transition-colors duration-200;
+}
+
+
+
+
+
+
+
+/* ==== EFECTO AURORA OSCURO ==== */
+@keyframes auroraMove {
+  0% {
+    transform: translateX(-10%) translateY(-10%) rotate(0deg);
+  }
+  50% {
+    transform: translateX(10%) translateY(10%) rotate(10deg);
+  }
+  100% {
+    transform: translateX(-10%) translateY(-10%) rotate(0deg);
+  }
+}
+
+.bg-aurora {
+  position: relative;
+  overflow: hidden;
+  background-color: #000; /* negro absoluto */
+}
+
+.bg-aurora::before,
+.bg-aurora::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 40% 50%, rgba(0, 255, 100, 0.15), transparent 70%),
+              radial-gradient(circle at 60% 60%, rgba(50, 255, 150, 0.1), transparent 80%);
+  animation: auroraMove 20s ease-in-out infinite;
+  filter: blur(100px);
+  z-index: 0;
+}
+
+/* ==== EFECTO DE BRILLO VERDE SUAVE ==== */
+@keyframes pulseGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 255, 150, 0.3),
+                 0 0 20px rgba(0, 255, 100, 0.2);
+    opacity: 1;
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 255, 150, 0.6),
+                 0 0 40px rgba(0, 255, 100, 0.4);
+    opacity: 0.95;
+  }
+}
+
+.glow-text {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
